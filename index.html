@@ -1,938 +1,209 @@
-
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="ne" data-lang="ne">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Bhola Man Bisunke - Professional IT, Networking and Electrical Services in Dingla, Bhojpur, Nepal.">
-<meta name="theme-color" content="#071326">
-
-<title>Bhola Man Bisunke | IT & Electrical Professional</title>
-
-<style>
-:root{
- --bg:#071326;
- --surface:#101f38;
- --surface2:#172a48;
- --text:#f8fafc;
- --muted:#a9bad2;
- --blue:#3b82f6;
- --cyan:#22d3ee;
- --border:rgba(255,255,255,.12);
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-html{scroll-behavior:smooth}
-
-body{
- font-family:Arial,"Noto Sans Devanagari",sans-serif;
- background:var(--bg);
- color:var(--text);
- line-height:1.7;
-}
-
-.container{
- width:90%;
- max-width:1150px;
- margin:auto;
-}
-
-header{
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(7,19,38,.97);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--border);
-}
-
-nav{
- min-height:75px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
-}
-
-.logo{
- text-decoration:none;
- color:white;
- font-size:19px;
- font-weight:bold;
-}
-
-.logo span{color:var(--cyan)}
-
-.nav-links{
- display:flex;
- align-items:center;
- gap:25px;
- list-style:none;
-}
-
-.nav-links a{
- text-decoration:none;
- color:var(--muted);
- font-size:14px;
- transition:.3s;
-}
-
-.nav-links a:hover{color:var(--cyan)}
-
-.lang-btn,.menu-btn{
- border:1px solid var(--border);
- background:var(--surface2);
- color:white;
- padding:9px 15px;
- border-radius:8px;
- cursor:pointer;
-}
-
-.menu-btn{display:none}
-
-/* HERO */
-
-.hero{
- padding:90px 0 75px;
- display:grid;
- grid-template-columns:1.3fr .7fr;
- align-items:center;
- gap:45px;
-}
-
-.tag{
- display:inline-block;
- padding:7px 15px;
- border-radius:30px;
- background:#12345b;
- color:#67e8f9;
- font-size:13px;
- margin-bottom:20px;
-}
-
-.hero h1{
- font-size:clamp(34px,5vw,55px);
- line-height:1.2;
- margin-bottom:18px;
-}
-
-.hero h1 span{
- background:linear-gradient(90deg,#60a5fa,#22d3ee);
- -webkit-background-clip:text;
- color:transparent;
-}
-
-.hero p{
- color:var(--muted);
- font-size:16px;
- max-width:600px;
-}
-
-.tagline{
- margin-top:22px;
- padding:17px 20px;
- background:linear-gradient(135deg,#102b50,#101f38);
- border-left:3px solid var(--cyan);
- border-radius:8px;
-}
-
-.tagline strong{
- display:block;
- font-size:15px;
- color:#67e8f9;
- margin-bottom:6px;
-}
-
-.tagline p{
- font-size:14px;
- color:var(--muted);
-}
-
-.actions{
- display:flex;
- gap:13px;
- flex-wrap:wrap;
- margin-top:28px;
-}
-
-.btn{
- display:inline-block;
- padding:12px 22px;
- border-radius:9px;
- text-decoration:none;
- font-weight:bold;
- font-size:14px;
- transition:.3s;
- cursor:pointer;
-}
-
-.primary{
- background:linear-gradient(135deg,#2563eb,#0891b2);
- color:white;
-}
-
-.secondary{
- border:1px solid var(--border);
- color:white;
- background:var(--surface);
-}
-
-.btn:hover{
- transform:translateY(-3px);
- opacity:.9;
-}
-
-/* PROFILE */
-
-.profile{
- width:300px;
- height:300px;
- max-width:100%;
- margin:auto;
- border-radius:50%;
- padding:8px;
- background:linear-gradient(135deg,#3b82f6,#22d3ee);
- box-shadow:0 15px 60px rgba(34,211,238,.2);
-}
-
-.profile-inner{
- height:100%;
- width:100%;
- border-radius:50%;
- background:var(--surface);
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- border:5px solid var(--bg);
- color:var(--cyan);
- font-size:25px;
- font-weight:bold;
- overflow:hidden;
-}
-
-.profile-inner img{
- width:100%;
- height:100%;
- object-fit:cover;
- border-radius:50%;
-}
-
-/* SECTIONS */
-
-section{
- padding:75px 0;
- border-top:1px solid var(--border);
-}
-
-.section-title{
- text-align:center;
- margin-bottom:38px;
-}
-
-.section-title h2{
- font-size:30px;
- margin-bottom:8px;
-}
-
-.section-title p{
- color:var(--muted);
- font-size:14px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:22px;
-}
-
-.card{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:15px;
- padding:27px;
- transition:.3s;
-}
-
-.card:hover{
- transform:translateY(-5px);
- border-color:var(--cyan);
-}
-
-.icon{
- width:52px;
- height:52px;
- display:grid;
- place-items:center;
- border-radius:12px;
- background:#12345b;
- font-size:25px;
- margin-bottom:17px;
-}
-
-.card h3{
- font-size:19px;
- margin-bottom:10px;
-}
-
-.card p{
- font-size:14px;
- color:var(--muted);
-}
-
-.card ul{
- padding-left:19px;
- color:var(--muted);
- font-size:14px;
- margin-top:12px;
-}
-
-.card li{margin-bottom:5px}
-
-/* ABOUT */
-
-.about-box{
- background:linear-gradient(135deg,#102b50,#101f38);
- border:1px solid var(--border);
- padding:35px;
- border-radius:18px;
- text-align:center;
-}
-
-.about-box p{
- color:var(--muted);
- max-width:800px;
- margin:12px auto;
-}
-
-/* TECHNICAL STATEMENT */
-
-.statement{
- margin-top:25px;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:20px;
-}
-
-.statement-box{
- padding:25px;
- border:1px solid var(--border);
- border-radius:13px;
- background:var(--surface);
-}
-
-.statement-box h3{
- color:var(--cyan);
- font-size:16px;
- margin-bottom:10px;
-}
-
-.statement-box p{
- color:var(--muted);
- font-size:14px;
-}
-
-/* WORK */
-
-.project-label{
- display:inline-block;
- color:#67e8f9;
- background:#12345b;
- padding:4px 10px;
- border-radius:20px;
- font-size:12px;
- margin-bottom:12px;
-}
-
-/* CONTACT */
-
-.contact-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:25px;
-}
-
-.contact-info,.contact-form{
- padding:28px;
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:16px;
-}
-
-.contact-item{margin-bottom:20px}
-
-.contact-item small{
- display:block;
- color:var(--muted);
-}
-
-.contact-item strong{font-size:15px}
-
-.contact-form label{
- display:block;
- color:var(--muted);
- font-size:13px;
- margin:12px 0 6px;
-}
-
-.contact-form input,
-.contact-form textarea{
- width:100%;
- padding:12px;
- background:var(--surface2);
- border:1px solid var(--border);
- border-radius:8px;
- color:white;
- font:inherit;
-}
-
-.contact-form button{
- margin-top:18px;
- width:100%;
- border:none;
-}
-
-.map{
- width:100%;
- height:300px;
- border:0;
- border-radius:15px;
- margin-top:25px;
-}
-
-footer{
- text-align:center;
- padding:30px 10px;
- background:#040c19;
- border-top:1px solid var(--border);
- color:var(--muted);
- font-size:13px;
-}
-
-footer strong{color:var(--cyan)}
-
-@media(max-width:800px){
-
- .hero{
-  grid-template-columns:1fr;
-  text-align:center;
-  padding-top:55px;
- }
-
- .hero p{margin:auto}
-
- .actions{justify-content:center}
-
- .tagline{text-align:left}
-
- .nav-links{
-  display:none;
-  position:absolute;
-  top:75px;
-  left:0;
-  width:100%;
-  background:#071326;
-  flex-direction:column;
-  padding:25px;
-  border-bottom:1px solid var(--border);
- }
-
- .nav-links.open{display:flex}
-
- .menu-btn{display:block}
-
- .contact-grid{grid-template-columns:1fr}
-
- .statement{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhola Man Bisunke — IT, Networking & Electrical</title>
+  <meta name="description" content="IT support, MikroTik networking, CCTV, and electrical solutions in Nepal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0e182c;
+      --surface-2: #13213b;
+      --text: #eef4ff;
+      --muted: #9fb2d0;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(700px 450px at 10% 10%, rgba(37, 99, 235, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), 92%); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 25, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.2px; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101f;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
+    .btn-ghost:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .lang-btn {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 36px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.15; font-weight: 800; margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.06rem; max-width: 58ch; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .card-panel {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .stat { background: rgba(7, 13, 25, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: 0.2s ease;
+    }
+    .service:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .service h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .service p { color: var(--muted); font-size: 0.95rem; }
+
+    .contact-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+    }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: inherit; margin-bottom: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .contact-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-<div class="container">
-<nav>
-
-<a href="#home" class="logo">
-BHOLA <span>MAN BISUNKE</span>
-</a>
-
-<ul class="nav-links" id="navLinks">
-<li><a href="#home" data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</a></li>
-<li><a href="#about" data-ne="मेरो बारेमा" data-en="About">मेरो बारेमा</a></li>
-<li><a href="#services" data-ne="सेवाहरू" data-en="Services">सेवाहरू</a></li>
-<li><a href="#work" data-ne="कार्य क्षेत्र" data-en="My Work">कार्य क्षेत्र</a></li>
-<li><a href="#contact" data-ne="सम्पर्क" data-en="Contact">सम्पर्क</a></li>
-</ul>
-
-<div style="display:flex;gap:9px">
-<button class="lang-btn" id="langBtn" onclick="changeLanguage()">English</button>
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-</div>
-
-</nav>
-</div>
-</header>
-
-<main>
-
-<!-- HOME -->
-
-<div class="container" id="home">
-
-<div class="hero">
-
-<div>
-
-<div class="tag"
-data-ne="IT तथा Electrical Professional | नेपाल"
-data-en="IT & Electrical Professional | Nepal">
-IT तथा Electrical Professional | नेपाल
-</div>
-
-<h1>
-<span data-ne="नमस्कार, म" data-en="Hello, I'm">नमस्कार, म</span>
-<br>
-<span>Bhola Man Bisunke</span>
-</h1>
-
-<p
-data-ne="म IT, Networking तथा Electrical क्षेत्रमा प्राविधिक सेवा प्रदान गर्ने व्यक्ति हुँ। कम्प्युटर, नेटवर्किङ, प्रविधि तथा इलेक्ट्रिकल प्रणालीलाई व्यवस्थित, भरपर्दो र सुरक्षित बनाउनु मेरो लक्ष्य हो।"
-data-en="I provide professional services in IT, Networking and Electrical fields. My goal is to make computer systems, networks and electrical installations organized, reliable and safe.">
-म IT, Networking तथा Electrical क्षेत्रमा प्राविधिक सेवा प्रदान गर्ने व्यक्ति हुँ। कम्प्युटर, नेटवर्किङ, प्रविधि तथा इलेक्ट्रिकल प्रणालीलाई व्यवस्थित, भरपर्दो र सुरक्षित बनाउनु मेरो लक्ष्य हो।
-</p>
-
-<div class="tagline">
-
-<strong data-ne="मेरो प्राविधिक सोच" data-en="My Technical Philosophy">
-मेरो प्राविधिक सोच
-</strong>
-
-<p data-ne="जटिल IT, Networking तथा Electrical समस्यालाई सरल, व्यवस्थित र भरपर्दो समाधानमा रूपान्तरण गर्ने।"
-data-en="I turn complex IT, networking, and electrical problems into clean, dependable setups.">
-जटिल IT, Networking तथा Electrical समस्यालाई सरल, व्यवस्थित र भरपर्दो समाधानमा रूपान्तरण गर्ने।
-</p>
-
-<p style="margin-top:12px"
-data-ne="नेपालबाटै भरपर्दो सेवा, सुरक्षित कार्यशैली र स्मार्ट प्राविधिक समाधानमा केन्द्रित।"
-data-en="Focused on uptime, safety, and smart technical execution from Nepal.">
-नेपालबाटै भरपर्दो सेवा, सुरक्षित कार्यशैली र स्मार्ट प्राविधिक समाधानमा केन्द्रित।
-</p>
-
-</div>
-
-<div class="actions">
-
-<a class="btn primary" href="#contact"
-data-ne="सम्पर्क गर्नुहोस्" data-en="Contact Me">
-सम्पर्क गर्नुहोस्
-</a>
-
-<a class="btn secondary" href="#services"
-data-ne="मेरा सेवाहरू" data-en="My Services">
-मेरा सेवाहरू
-</a>
-
-</div>
-</div>
-
-<div>
-<div class="profile">
-<div class="profile-inner">
-
-<!-- आफ्नो फोटो profile.jpg नाममा राख्नुहोस् -->
-
-<img src="profile.jpg"
-alt="Bhola Man Bisunke"
-onerror="this.style.display='none';this.parentElement.textContent='BHOLA MAN';">
-
-</div>
-</div>
-</div>
-
-</div>
-</div>
-
-<!-- ABOUT -->
-
-<section id="about">
-<div class="container">
-
-<div class="section-title">
-<h2 data-ne="मेरो बारेमा" data-en="About Me">मेरो बारेमा</h2>
-
-<p data-ne="मेरो परिचय र व्यावसायिक क्षेत्र"
-data-en="My introduction and professional field">
-मेरो परिचय र व्यावसायिक क्षेत्र
-</p>
-</div>
-
-<div class="about-box">
-
-<h2>Bhola Man Bisunke</h2>
-
-<p data-ne="म IT तथा Electrical क्षेत्रमा रुचि र प्राविधिक सीपका साथ काम गर्दै आएको छु। नयाँ प्रविधि सिक्ने, प्राविधिक समस्या समाधान गर्ने र ग्राहकलाई गुणस्तरीय सेवा उपलब्ध गराउने मेरो प्राथमिकता हो।"
-data-en="I work in IT and Electrical fields with a strong interest in technology and technical skills. Learning new technologies, solving technical problems and delivering quality services are my priorities.">
-म IT तथा Electrical क्षेत्रमा रुचि र प्राविधिक सीपका साथ काम गर्दै आएको छु। नयाँ प्रविधि सिक्ने, प्राविधिक समस्या समाधान गर्ने र ग्राहकलाई गुणस्तरीय सेवा उपलब्ध गराउने मेरो प्राथमिकता हो।
-</p>
-
-<p data-ne="स्थान: षडानन्द नगरपालिका, दिङ्ला, भोजपुर, नेपाल"
-data-en="Location: Shadananda Municipality, Dingla, Bhojpur, Nepal">
-स्थान: षडानन्द नगरपालिका, दिङ्ला, भोजपुर, नेपाल
-</p>
-
-</div>
-
-<div class="statement">
-
-<div class="statement-box">
-<h3>01 / Reliability</h3>
-<p data-ne="भरपर्दो प्राविधिक प्रणाली र निरन्तर सेवा सञ्चालनमा ध्यान।"
-data-en="Focused on dependable technical systems and consistent service uptime.">
-भरपर्दो प्राविधिक प्रणाली र निरन्तर सेवा सञ्चालनमा ध्यान।
-</p>
-</div>
-
-<div class="statement-box">
-<h3>02 / Safety & Innovation</h3>
-<p data-ne="सुरक्षा, व्यवस्थित कार्यशैली र स्मार्ट प्राविधिक समाधानमा प्राथमिकता।"
-data-en="Prioritizing safety, organized execution and smart technical solutions.">
-सुरक्षा, व्यवस्थित कार्यशैली र स्मार्ट प्राविधिक समाधानमा प्राथमिकता।
-</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- SERVICES -->
-
-<section id="services">
-<div class="container">
-
-<div class="section-title">
-
-<h2 data-ne="मेरा मुख्य सेवाहरू" data-en="My Professional Services">
-मेरा मुख्य सेवाहरू
-</h2>
-
-<p data-ne="IT तथा Electrical सम्बन्धी प्राविधिक सेवाहरू"
-data-en="Professional IT and Electrical technical services">
-IT तथा Electrical सम्बन्धी प्राविधिक सेवाहरू
-</p>
-
-</div>
-
-<div class="grid">
-
-<div class="card">
-<div class="icon">💻</div>
-<h3>IT Services</h3>
-
-<p data-ne="सूचना प्रविधि तथा कम्प्युटरसम्बन्धी सेवाहरू।"
-data-en="Information technology and computer-related services.">
-सूचना प्रविधि तथा कम्प्युटरसम्बन्धी सेवाहरू।
-</p>
-
-<ul>
-<li>Computer Installation & Setup</li>
-<li>Windows Installation</li>
-<li>Software Installation</li>
-<li>Computer Troubleshooting</li>
-<li>Printer Setup</li>
-<li>IT Support</li>
-</ul>
-</div>
-
-<div class="card">
-<div class="icon">🌐</div>
-<h3>Networking Services</h3>
-
-<p data-ne="नेटवर्किङ तथा इन्टरनेटसम्बन्धी प्राविधिक सेवाहरू।"
-data-en="Networking and internet-related technical services.">
-नेटवर्किङ तथा इन्टरनेटसम्बन्धी प्राविधिक सेवाहरू।
-</p>
-
-<ul>
-<li>LAN Networking</li>
-<li>Router Configuration</li>
-<li>MikroTik Configuration</li>
-<li>Wi-Fi Setup</li>
-<li>Network Troubleshooting</li>
-<li>Network Maintenance</li>
-</ul>
-</div>
-
-<div class="card">
-<div class="icon">⚡</div>
-<h3>Electrical Services</h3>
-
-<p data-ne="घर तथा कार्यालयका लागि इलेक्ट्रिकलसम्बन्धी सेवाहरू।"
-data-en="Electrical services for homes and offices.">
-घर तथा कार्यालयका लागि इलेक्ट्रिकलसम्बन्धी सेवाहरू।
-</p>
-
-<ul>
-<li>Electrical Wiring</li>
-<li>Lighting Installation</li>
-<li>Switch & Socket Installation</li>
-<li>Electrical Maintenance</li>
-<li>Electrical Fault Diagnosis</li>
-<li>Electrical System Setup</li>
-</ul>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- WORK -->
-
-<section id="work">
-<div class="container">
-
-<div class="section-title">
-
-<h2 data-ne="मेरो कार्यक्षेत्र" data-en="My Work Areas">
-मेरो कार्यक्षेत्र
-</h2>
-
-<p data-ne="मैले काम गर्ने प्रमुख प्राविधिक क्षेत्रहरू"
-data-en="My main technical areas of work">
-मैले काम गर्ने प्रमुख प्राविधिक क्षेत्रहरू
-</p>
-
-</div>
-
-<div class="grid">
-
-<div class="card">
-<span class="project-label">IT</span>
-<h3>Computer & Technical Support</h3>
-
-<p data-ne="कम्प्युटर सेटअप, सफ्टवेयर इन्स्टलेसन तथा प्राविधिक समस्या समाधान।"
-data-en="Computer setup, software installation and technical troubleshooting.">
-कम्प्युटर सेटअप, सफ्टवेयर इन्स्टलेसन तथा प्राविधिक समस्या समाधान।
-</p>
-</div>
-
-<div class="card">
-<span class="project-label">NETWORK</span>
-<h3>Network & MikroTik</h3>
-
-<p data-ne="नेटवर्क सेटअप, राउटर कन्फिगरेसन तथा नेटवर्क व्यवस्थापन।"
-data-en="Network setup, router configuration and network management.">
-नेटवर्क सेटअप, राउटर कन्फिगरेसन तथा नेटवर्क व्यवस्थापन।
-</p>
-</div>
-
-<div class="card">
-<span class="project-label">ELECTRICAL</span>
-<h3>Electrical Installation</h3>
-
-<p data-ne="इलेक्ट्रिकल वायरिङ, लाइटिङ तथा सुरक्षित मर्मतसम्भार।"
-data-en="Electrical wiring, lighting and safe maintenance.">
-इलेक्ट्रिकल वायरिङ, लाइटिङ तथा सुरक्षित मर्मतसम्भार।
-</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-<div class="container">
-
-<div class="section-title">
-
-<h2 data-ne="मसँग सम्पर्क गर्नुहोस्"
-data-en="Get In Touch">
-मसँग सम्पर्क गर्नुहोस्
-</h2>
-
-<p data-ne="IT तथा Electrical सेवाका लागि सम्पर्क गर्नुहोस्।"
-data-en="Contact me for IT and Electrical services.">
-IT तथा Electrical सेवाका लागि सम्पर्क गर्नुहोस्।
-</p>
-
-</div>
-
-<div class="contact-grid">
-
-<div class="contact-info">
-
-<div class="contact-item">
-<small data-ne="पूरा नाम" data-en="Full Name">पूरा नाम</small>
-<strong>Bhola Man Bisunke</strong>
-</div>
-
-<div class="contact-item">
-<small data-ne="सम्पर्क नम्बर" data-en="Phone Number">सम्पर्क नम्बर</small>
-<strong>9842455165</strong>
-</div>
-
-<div class="contact-item">
-<small data-ne="स्थान" data-en="Location">स्थान</small>
-<strong>Shadananda Municipality, Dingla, Bhojpur, Nepal</strong>
-</div>
-
-<div class="contact-item">
-<small>Website</small>
-<strong>bholamanbisunke.com.np</strong>
-</div>
-
-<div class="actions">
-
-<a class="btn primary" href="tel:+9779842455165">
-☎ Call Now
-</a>
-
-<a class="btn secondary"
-href="https://wa.me/9779842455165"
-target="_blank" rel="noopener">
-WhatsApp
-</a>
-
-</div>
-
-</div>
-
-<form class="contact-form" id="contactForm">
-
-<h3 data-ne="सन्देश पठाउनुहोस्"
-data-en="Send a Message">
-सन्देश पठाउनुहोस्
-</h3>
-
-<label data-ne="तपाईंको नाम" data-en="Your Name">तपाईंको नाम</label>
-
-<input type="text" id="customerName"
-required placeholder="Your Name">
-
-<label data-ne="सम्पर्क नम्बर" data-en="Your Phone">सम्पर्क नम्बर</label>
-
-<input type="tel" id="customerPhone"
-required placeholder="Phone Number">
-
-<label data-ne="तपाईंको सन्देश" data-en="Your Message">तपाईंको सन्देश</label>
-
-<textarea id="customerMessage" rows="4"
-required placeholder="Write your message..."></textarea>
-
-<button class="btn primary" type="submit"
-data-ne="WhatsApp बाट पठाउनुहोस्"
-data-en="Send via WhatsApp">
-WhatsApp बाट पठाउनुहोस्
-</button>
-
-</form>
-
-</div>
-
-<iframe class="map"
-src="https://maps.google.com/maps?q=Dingla%2C%20Bhojpur%2C%20Nepal&output=embed"
-loading="lazy"
-allowfullscreen
-title="Dingla Bhojpur Map">
-</iframe>
-
-</div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-<div class="container">
-
-<strong>Bhola Man Bisunke</strong>
-
-<p>IT & Networking & Electrical Professional</p>
-
-<p>Shadananda Municipality, Dingla, Bhojpur, Nepal</p>
-
-<p>
-© <span id="year"></span>
-Bhola Man Bisunke. All Rights Reserved.
-</p>
-
-</div>
-
-</footer>
-
-<script>
-
-let currentLang="ne";
-
-function changeLanguage(){
-
- currentLang=currentLang==="ne"?"en":"ne";
-
- document.documentElement.lang=currentLang;
-
- document.querySelectorAll("[data-ne]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+currentLang);
- });
-
- document.getElementById("langBtn").textContent=
- currentLang==="ne"?"English":"नेपाली";
-
-}
-
-function toggleMenu(){
-
- document.getElementById("navLinks")
- .classList.toggle("open");
-
-}
-
-document.querySelectorAll(".nav-links a").forEach(link=>{
-
- link.addEventListener("click",()=>{
-  document.getElementById("navLinks")
-  .classList.remove("open");
- });
-
-});
-
-document.getElementById("contactForm")
-.addEventListener("submit",function(e){
-
- e.preventDefault();
-
- const name=document.getElementById("customerName").value.trim();
-
- const phone=document.getElementById("customerPhone").value.trim();
-
- const message=document.getElementById("customerMessage").value.trim();
-
- if(!name||!phone||!message)return;
-
- const text=
- "Hello Bhola Man Bisunke!"+
- "\nName: "+name+
- "\nPhone: "+phone+
- "\nMessage: "+message;
-
- const url=
- "https://wa.me/9779842455165?text="+
- encodeURIComponent(text);
-
- window.open(url,"_blank","noopener");
-
-});
-
-document.getElementById("year").textContent=
-new Date().getFullYear();
-
-</script>
-
-</body>
-</html>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Bhola Man <span>Bisunke</span></a>
+      <nav class="nav-links">
+        <a href="#services" data-i18n="nav_services">सेवाहरू</a>
+        <a href="#projects" data-i18n="nav_projects">कार्य अनुभव</a>
+        <a href="#contact" data-i18n="nav_contact">सम्पर्क</a>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <a class="btn btn-primary" href="#contact" data-i18n="cta_quote">कोटेशन लिनुहोस्</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <div class="badge" data-i18n="badge">IT • Networking • Electrical — नेपाल</div>
+        <h1 data-i18n="hero_title">भरपर्दो प्राविधिक पूर्वाधार र स्मार्ट समाधान</h1>
+        <p class="lead" data-i18n="hero_lead">
+          कम्प्युटर सिस्टम, MikroTik राउटर तथा Wi-Fi नेटवर्क, CCTV निगरानी र सुरक्षित इलेक्ट्रिकल प्रणालीको स्थापना, व्यवस्थापन र मर्मत सेवा।
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact" data-i18n="cta_contact">तुरुन्त सम्पर्क</a>
+          <a class="btn btn-ghost" href="#services" data-i18n="cta_services">सेवा हेर्नुहोस्</a>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div style="font-weight:700; font-size:1.05rem;" data-i18n="panel_title">कार्यक्षमताको सारांश</div>
+        <p style="color:var(--muted); font-size:0.92rem; margin-top:6px;" data-i18n="panel_sub">
+          व्यक्तिगत, कार्यालय तथा संस्थागत आवश्यकताअनुसार सुरक्षित सेटअप।
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>24/7</strong><span data-i18n="stat_1">निगरानी सोच</span></div>
+          <div class="stat"><strong>LAN/WAN</strong><span data-i18n="stat_2">नेटवर्क आर्किटेक्चर</span></div>
+          <div class="stat"><strong>CCTV</strong><span data-i18n="stat_3">सुरक्षा क्यामेरा</span></div>
+          <div class="stat"><strong>Safe AC/DC</strong><span data-i18n="stat_4">इलेक्ट्रिकल मापदण्ड</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <div class="sec-head">
+        <h2 data-i18n="srv_title">मुख्य सेवाहरू</h2>
+        <p data-i18n="srv_sub">व्यावसायिक मापदण्डअनुसार तयार गरिएका तीन प्रमुख क्षेत्र।</p>
+      </div>
+      <div class="grid-3">
+        <article class="service">
+          <h3 data-i18n="s1_t">IT & System Support</h3>
+          <p data-i18n="s1_d">डेस्कटप/ल्यापटप मर्मत, OS अपग्रेड, सफ्टवेयर कन्फिगरेसन, डेटा ब्याकअप र आधारभूत साइबर सुरक्षा।</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n="s2_t">Networking & CCTV</h3>
+          <p data-i18n="s2_d">MikroTik राउटर, VLAN, Hotspot/PPPoE, स्ट्रक्चर्ड केबलिङ, Wi-Fi कभरेज र IP/Analog CCTV जडान।</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n="s3_t">Electrical Systems</h3>
+          <p data-i18n="s3_d">घर तथा कार्यालय वायरिङ, वितरण बोर्ड, अर्थिङ, इन्भर्टर/ब्याकअप र लोड सन्तुलन जाँच।</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="sec-head">
+        <h2 data-i18n="prj_title">चयनित कार्यहरू</h2>
+        <p data-i18n="prj_sub">आफ्ना वास्तविक कामका विवरण यहाँ अद्यावधिक गर्न सक्नुहुन्छ।</p>
+      </div>
+      <div class="grid-3">
+        <article class="service">
+          <h3 data-i18n="p1_t">कार्यालय नेटवर्क अपग्रेड</h3>
+          <p data-i18n="p1_d">स्थिर इन्टरनेट, पहुँच नियन्त्रण र विभाजित Wi-Fi जोनसहितको बहु-कोठा सेटअप।</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n="p2_t">निगरानी तथा रेकर्डिङ</h3>
+          <p data-i18n="p2_d">रिमोट पहुँच र भण्डारण व्यवस्थापनसहितको प्रवेशद्वार तथा परिसर क्यामेरा प्रणाली।</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n
