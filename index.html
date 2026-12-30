@@ -1,209 +1,835 @@
+
 <!DOCTYPE html>
-<html lang="ne" data-lang="ne">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhola Man Bisunke — IT, Networking & Electrical</title>
-  <meta name="description" content="IT support, MikroTik networking, CCTV, and electrical solutions in Nepal." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070d19;
-      --surface: #0e182c;
-      --surface-2: #13213b;
-      --text: #eef4ff;
-      --muted: #9fb2d0;
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --border: rgba(148, 163, 184, 0.16);
-      --radius: 18px;
-      --max: 1120px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhola Man Bisunke - IT Professional, Web Developer and Technology Services in Nepal.">
+<meta name="theme-color" content="#080d1c">
+<title>Bhola Man Bisunke | IT Professional</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
-      background:
-        radial-gradient(900px 500px at 80% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
-        radial-gradient(700px 450px at 10% 10%, rgba(37, 99, 235, 0.18), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(var(--max), 92%); margin: 0 auto; }
+<style>
+:root {
+  --bg:#080d1c;
+  --bg2:#0d1528;
+  --card:#111c32;
+  --blue:#3985ff;
+  --cyan:#43d9ff;
+  --white:#f5f8ff;
+  --muted:#98a8c1;
+  --border:rgba(255,255,255,.10);
+}
 
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 13, 25, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 70px; gap: 16px;
-    }
-    .brand { font-weight: 800; letter-spacing: 0.2px; font-size: 1.05rem; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 0.94rem;
-      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101f;
-    }
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-ghost { border-color: var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
-    .btn-ghost:hover { border-color: rgba(56, 189, 248, 0.5); }
-    .lang-btn {
-      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    /* Hero */
-    .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 36px; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); color: var(--accent);
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.15; font-weight: 800; margin-bottom: 18px; }
-    .lead { color: var(--muted); font-size: 1.06rem; max-width: 58ch; margin-bottom: 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+html { scroll-behavior:smooth; }
 
-    .card-panel {
-      background: linear-gradient(180deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
-    }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
-    .stat { background: rgba(7, 13, 25, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
-    .stat span { color: var(--muted); font-size: 0.88rem; }
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
 
-    /* Sections */
-    section { padding: 68px 0; }
-    .sec-head { margin-bottom: 28px; }
-    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); }
+a { text-decoration:none; color:inherit; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .service {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; transition: 0.2s ease;
-    }
-    .service:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
-    .service h3 { font-size: 1.15rem; margin-bottom: 10px; }
-    .service p { color: var(--muted); font-size: 0.95rem; }
+.container {
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
 
-    .contact-box {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
-    }
-    input, textarea {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-family: inherit; margin-bottom: 12px;
-    }
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0;
-      color: var(--muted); font-size: 0.92rem;
-    }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+/* NAVBAR */
 
-    @media (max-width: 900px) {
-      .hero, .grid-3, .contact-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+header {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(8,13,28,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar {
+  height:80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:'Outfit',sans-serif;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span { color:var(--blue); }
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav-links a {
+  color:#bdc9dc;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--cyan); }
+
+.nav-btn {
+  background:var(--blue);
+  padding:12px 20px;
+  border-radius:7px;
+  color:white!important;
+}
+
+.menu-btn {
+  display:none;
+  font-size:27px;
+  cursor:pointer;
+  background:none;
+  border:0;
+  color:white;
+}
+
+/* HERO */
+
+.hero {
+  min-height:750px;
+  padding:170px 0 100px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:#145dff;
+  filter:blur(180px);
+  opacity:.22;
+  top:50px;
+  right:-100px;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:60px;
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow {
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  border:1px solid rgba(67,217,255,.25);
+  background:rgba(67,217,255,.07);
+  padding:10px 16px;
+  border-radius:50px;
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:25px;
+}
+
+.dot {
+  height:8px;
+  width:8px;
+  border-radius:50%;
+  background:#43e5b0;
+  box-shadow:0 0 12px #43e5b0;
+}
+
+.hero h1 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(43px,6vw,78px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  font-weight:900;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#428cff,#43dcff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  max-width:550px;
+  margin:25px 0 35px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  display:inline-block;
+  padding:15px 25px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.btn-primary {
+  background:linear-gradient(120deg,#2872ff,#28baff);
+  color:white;
+}
+
+.btn-outline {
+  border:1px solid var(--border);
+  color:white;
+}
+
+.btn:hover { transform:translateY(-4px); }
+
+/* HERO VISUAL */
+
+.visual {
+  min-height:430px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:25px;
+  background:linear-gradient(145deg,#142442,#0b1325);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.visual:before {
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  background:#167bff;
+  filter:blur(100px);
+  opacity:.3;
+}
+
+.visual-content {
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+.profile-icon {
+  width:145px;
+  height:145px;
+  margin:auto;
+  border-radius:50%;
+  border:2px solid #438dff;
+  background:linear-gradient(145deg,#1e69bd,#102a53);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  box-shadow:0 0 60px rgba(45,126,255,.3);
+}
+
+.visual-content h2 {
+  margin-top:25px;
+  font-family:'Outfit',sans-serif;
+  font-size:27px;
+}
+
+.visual-content p {
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-top:10px;
+}
+
+.floating {
+  position:absolute;
+  background:#182844;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px 17px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.float-one { top:40px; left:20px; }
+.float-two { bottom:55px; right:15px; }
+.float-three { top:50%; right:10px; }
+
+/* COMMON SECTION */
+
+section { padding:100px 0; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:55px;
+}
+
+.section-heading small {
+  color:var(--cyan);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:700;
+  font-size:11px;
+}
+
+.section-heading h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:42px;
+  margin-top:15px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:12px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about-box {
+  min-height:350px;
+  background:linear-gradient(145deg,#142b4d,#10192b);
+  border:1px solid var(--border);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+}
+
+.about-text h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.about-text p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.info {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:25px;
+}
+
+.info div {
+  background:var(--card);
+  padding:16px;
+  border-radius:9px;
+  font-size:12px;
+  border:1px solid var(--border);
+}
+
+.info strong {
+  display:block;
+  color:var(--cyan);
+  margin-bottom:7px;
+}
+
+/* SERVICES */
+
+.services { background:#0b1222; }
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card {
+  background:linear-gradient(145deg,#131f36,#0e172a);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:15px;
+  transition:.35s;
+}
+
+.service-card:hover {
+  transform:translateY(-8px);
+  border-color:#3985ff;
+}
+
+.service-icon {
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(57,133,255,.14);
+  color:var(--cyan);
+  font-size:26px;
+  margin-bottom:23px;
+}
+
+.service-card h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  margin-bottom:13px;
+}
+
+.service-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.skill {
+  padding:24px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:center;
+  transition:.3s;
+}
+
+.skill:hover {
+  border-color:var(--cyan);
+  transform:translateY(-5px);
+}
+
+.skill span {
+  font-size:32px;
+  display:block;
+  margin-bottom:15px;
+}
+
+.skill h3 { font-size:14px; }
+
+/* PROJECTS */
+
+.projects { background:#0b1222; }
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.project-card {
+  border:1px solid var(--border);
+  background:#111c32;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.project-card:hover { transform:translateY(-7px); }
+
+.project-image {
+  height:190px;
+  background:linear-gradient(135deg,#123d7c,#101c36);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:65px;
+}
+
+.project-info { padding:25px; }
+
+.project-info h3 {
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+.project-info p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background:linear-gradient(120deg,#112b54,#101b31);
+  border:1px solid rgba(67,217,255,.2);
+  padding:55px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.contact-box h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:38px;
+  margin-bottom:18px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+  margin-bottom:28px;
+}
+
+.contact-links {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+footer strong { color:white; }
+
+/* LANGUAGE BUTTON */
+
+.language-btn {
+  background:transparent;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  color:white;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .hero-grid,.about-grid { grid-template-columns:1fr; }
+  .service-grid,.project-grid { grid-template-columns:repeat(2,1fr); }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+  .hero { padding-top:140px; }
+}
+
+@media(max-width:650px) {
+  .navbar { height:70px; }
+  .menu-btn { display:block; }
+  .nav-links {
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0c1528;
+    padding:25px;
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.active { display:flex; }
+  .hero h1 { letter-spacing:-1.5px; }
+  .hero { min-height:auto; }
+  .visual { min-height:350px; }
+  .service-grid,.project-grid { grid-template-columns:1fr; }
+  .section-heading h2 { font-size:32px; }
+  .contact-box { padding:35px 20px; }
+  .contact-box h2 { font-size:29px; }
+  .info { grid-template-columns:1fr; }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">Bhola Man <span>Bisunke</span></a>
-      <nav class="nav-links">
-        <a href="#services" data-i18n="nav_services">सेवाहरू</a>
-        <a href="#projects" data-i18n="nav_projects">कार्य अनुभव</a>
-        <a href="#contact" data-i18n="nav_contact">सम्पर्क</a>
-      </nav>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <button class="lang-btn" id="langToggle" type="button">EN</button>
-        <a class="btn btn-primary" href="#contact" data-i18n="cta_quote">कोटेशन लिनुहोस्</a>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">BHOLA<span> MAN</span> BISUNKE</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-en="Home" data-ne="गृहपृष्ठ">Home</a>
+      <a href="#about" data-en="About" data-ne="मेरो बारेमा">About</a>
+      <a href="#services" data-en="Services" data-ne="सेवाहरू">Services</a>
+      <a href="#skills" data-en="Skills" data-ne="सीपहरू">Skills</a>
+      <a href="#projects" data-en="Projects" data-ne="प्रोजेक्ट">Projects</a>
+      <a href="#contact" class="nav-btn" data-en="Contact Me" data-ne="सम्पर्क गर्नुहोस्">Contact Me</a>
+      <button class="language-btn" onclick="changeLanguage()">नेपाली</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">
+        <span class="dot"></span>
+        WEB DEVELOPER & NETWORK SPECIALIST
+      </div>
+
+      <h1>
+        Hello, I'm<br>
+        <span class="gradient">Bhola Man</span><br>
+        Bisunke.
+      </h1>
+
+      <p data-en="development, networking, and computer support, I make your work easier and build a strong online presence."
+         data-ne="वेब विकास, नेटवर्किङ र कम्प्युटर सपोर्ट,  तपाईंको काम सजिलो र अनलाइन पहिचान बलियो बनाउने मेरो जिम्मा।">
+        I am an IT professional passionate about technology, web development, networking and digital solutions.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary" data-en="Explore My Work →" data-ne="काम हेर्नुहोस् →">Explore Work →</a>
+        <a href="#contact" class="btn btn-outline" data-en="Let's Connect" data-ne="सम्पर्क गरौँ">Let's Connect</a>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero container">
-      <div>
-        <div class="badge" data-i18n="badge">IT • Networking • Electrical — नेपाल</div>
-        <h1 data-i18n="hero_title">भरपर्दो प्राविधिक पूर्वाधार र स्मार्ट समाधान</h1>
-        <p class="lead" data-i18n="hero_lead">
-          कम्प्युटर सिस्टम, MikroTik राउटर तथा Wi-Fi नेटवर्क, CCTV निगरानी र सुरक्षित इलेक्ट्रिकल प्रणालीको स्थापना, व्यवस्थापन र मर्मत सेवा।
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#contact" data-i18n="cta_contact">तुरुन्त सम्पर्क</a>
-          <a class="btn btn-ghost" href="#services" data-i18n="cta_services">सेवा हेर्नुहोस्</a>
+    <div class="visual">
+      <div class="floating float-one">💻 Web Development</div>
+      <div class="floating float-two">🌐 Networking</div>
+      <div class="floating float-three">⚡ IT Solutions</div>
+
+      <div class="visual-content">
+        <div class="profile-icon">👨‍💻</div>
+        <h2>Bhola Man Bisunke</h2>
+        <p>Web, Networking & Tech Solutions </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>WHAT I DO</small>
+      <h2 data-en="IT Services" data-ne="IT सेवाहरू">IT Services</h2>
+      <p data-en="Technology solutions for individuals and businesses."
+         data-ne="व्यक्ति तथा व्यवसायका लागि प्रविधि समाधान।">
+         Technology solutions for individuals and businesses.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Modern, responsive and professional website design using HTML, CSS, JavaScript and WordPress.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Networking</h3>
+        <p>Computer networking, router configuration, MikroTik, Wi-Fi and network management solutions.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>Computer Support</h3>
+        <p>Computer setup, software installation, troubleshooting with  Printer installation, servicing and basic technical support.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>IT Solutions</h3>
+        <p>Practical technology solutions, digital tools and technical consulting for everyday needs.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔌</div>
+        <h3>Electrical Technology</h3>
+        <p>Electrical technology information, basic system support and technical solutions.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Digital Services</h3>
+        <p>Online presence, digital support and website management for personal and business projects.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>MY EXPERTISE</small>
+      <h2>Skills & Technologies</h2>
+      <p>Technologies I work with and continue to explore.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill"><span>🌐</span><h3>HTML & CSS</h3></div>
+      <div class="skill"><span>📰</span><h3>WordPress</h3></div>
+      <div class="skill"><span>📡</span><h3>MikroTik</h3></div>
+      <div class="skill"><span>🖧</span><h3>Networking</h3></div>
+      <div class="skill"><span>💻</span><h3>Computer Systems</h3></div>
+      <div class="skill"><span>🔧</span><h3>IT Support</h3></div>
+      <div class="skill"><span>🎨</span><h3>Web Design</h3></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>MY PORTFOLIO</small>
+      <h2>Featured Projects</h2>
+      <p>Some areas of my technology work.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-image">🌍</div>
+        <div class="project-info">
+          <h3>Personal Website</h3>
+          <p>A modern personal website showcasing professional information, skills and services.</p>
         </div>
       </div>
 
-      <div class="card-panel">
-        <div style="font-weight:700; font-size:1.05rem;" data-i18n="panel_title">कार्यक्षमताको सारांश</div>
-        <p style="color:var(--muted); font-size:0.92rem; margin-top:6px;" data-i18n="panel_sub">
-          व्यक्तिगत, कार्यालय तथा संस्थागत आवश्यकताअनुसार सुरक्षित सेटअप।
-        </p>
-        <div class="stats">
-          <div class="stat"><strong>24/7</strong><span data-i18n="stat_1">निगरानी सोच</span></div>
-          <div class="stat"><strong>LAN/WAN</strong><span data-i18n="stat_2">नेटवर्क आर्किटेक्चर</span></div>
-          <div class="stat"><strong>CCTV</strong><span data-i18n="stat_3">सुरक्षा क्यामेरा</span></div>
-          <div class="stat"><strong>Safe AC/DC</strong><span data-i18n="stat_4">इलेक्ट्रिकल मापदण्ड</span></div>
+      <div class="project-card">
+        <div class="project-image">🖧</div>
+        <div class="project-info">
+          <h3>Network Configuration</h3>
+          <p>Network planning, router configuration and connectivity solutions.</p>
         </div>
       </div>
-    </section>
 
-    <section id="services" class="container">
-      <div class="sec-head">
-        <h2 data-i18n="srv_title">मुख्य सेवाहरू</h2>
-        <p data-i18n="srv_sub">व्यावसायिक मापदण्डअनुसार तयार गरिएका तीन प्रमुख क्षेत्र।</p>
+      <div class="project-card">
+        <div class="project-image">💻</div>
+        <div class="project-info">
+          <h3>WordPress Website</h3>
+          <p>Website design and management using WordPress and modern web technologies.</p>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="service">
-          <h3 data-i18n="s1_t">IT & System Support</h3>
-          <p data-i18n="s1_d">डेस्कटप/ल्यापटप मर्मत, OS अपग्रेड, सफ्टवेयर कन्फिगरेसन, डेटा ब्याकअप र आधारभूत साइबर सुरक्षा।</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n="s2_t">Networking & CCTV</h3>
-          <p data-i18n="s2_d">MikroTik राउटर, VLAN, Hotspot/PPPoE, स्ट्रक्चर्ड केबलिङ, Wi-Fi कभरेज र IP/Analog CCTV जडान।</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n="s3_t">Electrical Systems</h3>
-          <p data-i18n="s3_d">घर तथा कार्यालय वायरिङ, वितरण बोर्ड, अर्थिङ, इन्भर्टर/ब्याकअप र लोड सन्तुलन जाँच।</p>
-        </article>
-      </div>
-    </section>
 
-    <section id="projects" class="container">
-      <div class="sec-head">
-        <h2 data-i18n="prj_title">चयनित कार्यहरू</h2>
-        <p data-i18n="prj_sub">आफ्ना वास्तविक कामका विवरण यहाँ अद्यावधिक गर्न सक्नुहुन्छ।</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <small style="color:#43d9ff;letter-spacing:3px">GET IN TOUCH</small>
+
+      <h2 data-en="Let's Work Together" data-ne="मिलेर केही राम्रो बनाऔँ">Let's buikd something great</h2>
+
+      <p data-en="Have a technology project or need IT support? Feel free to contact me."
+         data-ne="तपाईंसँग कुनै प्रविधिसम्बन्धी परियोजना छ वा IT सहयोग चाहिएको छ? मलाई सम्पर्क गर्नुहोस्।">
+        Have a technology project or need IT support? Feel free to contact me.
+      </p>
+
+      <div class="contact-links">
+        <a href="https://wa.me/9779842455165" class="btn btn-primary">WhatsApp Me</a>
+
+        <a href="tel:+9779842455165" class="btn btn-primary">Call NOW </a>
+
+        <a href="https://www.facebook.com/share/1AWLWgcyUi/" class="btn btn-primary">Facebook</a>
       </div>
-      <div class="grid-3">
-        <article class="service">
-          <h3 data-i18n="p1_t">कार्यालय नेटवर्क अपग्रेड</h3>
-          <p data-i18n="p1_d">स्थिर इन्टरनेट, पहुँच नियन्त्रण र विभाजित Wi-Fi जोनसहितको बहु-कोठा सेटअप।</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n="p2_t">निगरानी तथा रेकर्डिङ</h3>
-          <p data-i18n="p2_d">रिमोट पहुँच र भण्डारण व्यवस्थापनसहितको प्रवेशद्वार तथा परिसर क्यामेरा प्रणाली।</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n
+
+      <p style="margin-top:30px;margin-bottom:0">
+        📍 Shadananda Municipality, Dingla, Bhojpur,
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <strong>BHOLA MAN BISUNKE</strong><br>
+    IT Professional | Web Development | Networking<br>
+    © <span id="year"></span>  All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+let currentLanguage = "en";
+
+function changeLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ne" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  document.querySelector(".language-btn").textContent =
+    currentLanguage === "en" ? "नेपाली" : "English";
+
+  document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>
